@@ -12,3 +12,5 @@ jobs:
           dir
       - name: 模拟构建
         run: echo "这里以后换成 mvn package / npm run build"
+                exit 1          # ← 就加这一行，故意让这步失败
+                echo "这行永远不会执行"
