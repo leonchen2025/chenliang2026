@@ -1,0 +1,14 @@
+name: CI
+on: [push]                      # 任何分支 push 都触发
+jobs:
+  build:
+    runs-on: self-hosted        # 关键：跑在你刚装的 Runner 上
+    steps:
+      - uses: actions/checkout@v4      # 拉取本次 push 的代码
+      - name: 看看拿到了什么
+        run: |
+          echo "提交人: ${{ github.actor }}"
+          echo "分支: ${{ github.ref_name }}"
+          dir
+      - name: 模拟构建
+        run: echo "这里以后换成 mvn package / npm run build"
